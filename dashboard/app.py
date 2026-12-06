@@ -52,6 +52,89 @@ st.markdown(
         max-width: 1500px;
       }
 
+      /* Keep scroll areas usable in browsers following either OS theme. */
+      html, body, .stApp,
+      [data-testid="stAppViewContainer"],
+      [data-testid="stSidebar"],
+      [data-testid="stSidebarContent"],
+      [data-testid="stMain"],
+      [data-testid="stVerticalBlock"] {
+        scrollbar-width: auto !important;
+        scrollbar-color: #718394 #E2E9ED !important;
+      }
+
+      /* Chromium / Edge scrollbar track and thumb. */
+      .stApp *::-webkit-scrollbar {
+        width: 12px !important;
+        height: 12px !important;
+      }
+      .stApp *::-webkit-scrollbar-track {
+        background: #E2E9ED !important;
+        border-radius: 8px !important;
+      }
+      .stApp *::-webkit-scrollbar-thumb {
+        background: #718394 !important;
+        border: 2px solid #E2E9ED !important;
+        border-radius: 8px !important;
+      }
+      .stApp *::-webkit-scrollbar-thumb:hover {
+        background: #405568 !important;
+      }
+      .stApp *::-webkit-scrollbar-button {
+        display: block !important;
+        width: 12px !important;
+        height: 12px !important;
+        background-color: #C5D0D7 !important;
+      }
+
+      /* Streamlit tab navigation: retain horizontal scrolling and give any
+         built-in previous/next controls a visible hit area and contrast. */
+      .stApp [data-testid="stTabs"] [data-baseweb="tab-list"] {
+        overflow-x: auto !important;
+        overflow-y: hidden !important;
+        scrollbar-width: auto !important;
+        scrollbar-color: #718394 #E2E9ED !important;
+        scroll-behavior: smooth;
+      }
+      .stApp [data-testid="stTabs"] [data-baseweb="tab-list"]::-webkit-scrollbar {
+        height: 10px !important;
+      }
+      .stApp [data-testid="stTabs"] [data-baseweb="tab-list"]::-webkit-scrollbar-thumb {
+        background: #718394 !important;
+        border: 2px solid #E2E9ED !important;
+        border-radius: 8px !important;
+      }
+      .stApp [data-testid="stTabs"] button[aria-label*="scroll" i],
+      .stApp [data-testid="stTabs"] button[aria-label*="previous" i],
+      .stApp [data-testid="stTabs"] button[aria-label*="next" i],
+      .stApp [data-testid="stTabs"] button[data-testid*="scroll" i] {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        min-width: 30px !important;
+        min-height: 30px !important;
+        color: #263648 !important;
+        background: #EAF1F4 !important;
+        border: 1px solid #C8D5DC !important;
+        border-radius: 6px !important;
+        opacity: 1 !important;
+        visibility: visible !important;
+      }
+      .stApp [data-testid="stTabs"] button[aria-label*="scroll" i] svg,
+      .stApp [data-testid="stTabs"] button[aria-label*="previous" i] svg,
+      .stApp [data-testid="stTabs"] button[aria-label*="next" i] svg {
+        color: #263648 !important;
+        fill: #263648 !important;
+        opacity: 1 !important;
+      }
+
+      /* Keep horizontal data/chart overflow discoverable on narrow screens. */
+      .stApp [data-testid="stDataFrame"],
+      .stApp [data-testid="stTable"],
+      .stApp .js-plotly-plot {
+        max-width: 100%;
+      }
+
       /* Explicit text colors prevent low-contrast inherited dark-theme text. */
       .stApp [data-testid="stMarkdownContainer"],
       .stApp [data-testid="stMarkdownContainer"] p,
