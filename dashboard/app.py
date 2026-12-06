@@ -25,7 +25,7 @@ st.set_page_config(
     initial_sidebar_state="expanded",
 )
 
-BLACK = "#14213D"
+NAVY = "#14213D"
 TEAL = "#168AAD"
 GREEN = "#2D6A4F"
 GOLD = "#E9A23B"
