@@ -116,35 +116,39 @@ st.markdown(
         color: #B54771 !important;
       }
 
+      /* Plain dashboard heading: no colored banner, with a subtle dark divider. */
       .hero {
-        background: linear-gradient(115deg, #14213D 0%, #19445A 58%, #168AAD 100%);
-        border-radius: 16px;
-        padding: 24px 28px;
-        color: #FFFFFF !important;
-        margin-bottom: 14px;
-        box-shadow: 0 8px 22px rgba(20,33,61,.16);
+        background: transparent !important;
+        border: 0 !important;
+        border-bottom: 1px solid rgba(25, 35, 45, 0.22) !important;
+        border-radius: 0 !important;
+        padding: 8px 0 18px 0 !important;
+        color: #202A34 !important;
+        margin: 0 0 18px 0 !important;
+        box-shadow: none !important;
       }
       .hero h1 {
         font-size: 1.85rem;
-        margin: 0 0 6px 0;
-        color: #FFFFFF !important;
+        margin: 0 0 8px 0;
+        color: #202A34 !important;
         font-weight: 750;
       }
       .hero p {
         margin: 0;
-        color: #EAF4F8 !important;
+        color: #59636E !important;
         font-size: .96rem;
       }
       .hero .tag {
-        display: inline-block;
-        background: rgba(255,255,255,.14);
-        border: 1px solid rgba(255,255,255,.35);
-        border-radius: 20px;
-        padding: 3px 10px;
-        color: #FFFFFF !important;
-        font-size: .75rem;
-        letter-spacing: .04em;
-        margin-bottom: 10px;
+        display: block;
+        background: transparent !important;
+        border: 0 !important;
+        border-radius: 0 !important;
+        padding: 0;
+        color: #59636E !important;
+        font-size: .72rem;
+        font-weight: 650;
+        letter-spacing: .06em;
+        margin: 0 0 10px 0;
       }
       .metric-card {
         background: #FFFFFF !important;
