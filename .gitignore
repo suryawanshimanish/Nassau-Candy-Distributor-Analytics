@@ -1,0 +1,6 @@
+venv/
+__pycache__/
+.ipynb_checkpoints/
+.streamlit/secrets.toml
+reports/generated/*
+!reports/generated/.gitkeep
