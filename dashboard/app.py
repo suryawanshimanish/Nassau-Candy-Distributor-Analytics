@@ -35,25 +35,155 @@ SLATE = "#5B6573"
 st.markdown(
     """
     <style>
-      .stApp { background: #F4F8FA; }
-      .block-container { padding-top: 1.25rem; padding-bottom: 2rem; max-width: 1500px; }
+      /* Keep the dashboard on its light palette even when the OS/browser is dark. */
+      :root, html, body, .stApp,
+      [data-testid="stAppViewContainer"],
+      [data-testid="stHeader"] {
+        color-scheme: light !important;
+        background-color: #F4F8FA !important;
+      }
+
+      .stApp {
+        color: #14213D !important;
+      }
+      .block-container {
+        padding-top: 1.25rem;
+        padding-bottom: 2rem;
+        max-width: 1500px;
+      }
+
+      /* Explicit text colors prevent low-contrast inherited dark-theme text. */
+      .stApp [data-testid="stMarkdownContainer"],
+      .stApp [data-testid="stMarkdownContainer"] p,
+      .stApp [data-testid="stMarkdownContainer"] li,
+      .stApp [data-testid="stMarkdownContainer"] strong,
+      .stApp [data-testid="stMarkdownContainer"] em,
+      .stApp [data-testid="stCaptionContainer"],
+      .stApp [data-testid="stCaptionContainer"] p,
+      .stApp [data-testid="stWidgetLabel"],
+      .stApp [data-testid="stWidgetLabel"] p,
+      .stApp label,
+      .stApp legend,
+      .stApp [data-testid="stExpander"] summary,
+      .stApp [data-testid="st expander"] {
+        color: #263648 !important;
+        opacity: 1 !important;
+      }
+
+      .stApp h1, .stApp h2, .stApp h3, .stApp h4,
+      .stApp h5, .stApp h6 {
+        color: #14213D !important;
+        opacity: 1 !important;
+      }
+
+      /* Sidebar and input controls use the same readable light surfaces. */
+      [data-testid="stSidebar"],
+      [data-testid="stSidebar"] > div,
+      [data-testid="stSidebarContent"] {
+        background-color: #EAF1F4 !important;
+      }
+      .stApp input, .stApp textarea,
+      .stApp [data-baseweb="select"] > div,
+      .stApp [data-baseweb="input"] > div,
+      .stApp [data-baseweb="textarea"] > div {
+        background-color: #FFFFFF !important;
+        color: #263648 !important;
+        border-color: #C8D5DC !important;
+      }
+      .stApp input::placeholder,
+      .stApp textarea::placeholder {
+        color: #687887 !important;
+        opacity: 1 !important;
+      }
+      .stApp [data-baseweb="tag"] {
+        background-color: #168AAD !important;
+        color: #FFFFFF !important;
+      }
+      .stApp [data-baseweb="tag"] * {
+        color: #FFFFFF !important;
+      }
+
+      /* Tab labels were inheriting a low-contrast color in dark/system mode. */
+      .stApp [data-testid="stTabs"] button,
+      .stApp [data-testid="stTabs"] button p,
+      .stApp [data-testid="stTabs"] button div,
+      .stApp [data-testid="stTabs"] [role="tab"] {
+        color: #263648 !important;
+        opacity: 1 !important;
+        font-weight: 650 !important;
+      }
+      .stApp [data-testid="stTabs"] [aria-selected="true"] {
+        color: #B54771 !important;
+      }
+
       .hero {
         background: linear-gradient(115deg, #14213D 0%, #19445A 58%, #168AAD 100%);
-        border-radius: 16px; padding: 24px 28px; color: white; margin-bottom: 14px;
+        border-radius: 16px;
+        padding: 24px 28px;
+        color: #FFFFFF !important;
+        margin-bottom: 14px;
         box-shadow: 0 8px 22px rgba(20,33,61,.16);
       }
-      .hero h1 { font-size: 1.85rem; margin: 0 0 6px 0; color: white; font-weight: 750; }
-      .hero p { margin: 0; color: #D9E9EF; font-size: .96rem; }
-      .hero .tag { display: inline-block; background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.22);
-                   border-radius: 20px; padding: 3px 10px; font-size: .75rem; letter-spacing: .04em; margin-bottom: 10px; }
-      .metric-card { background: white; border: 1px solid #DDE7EB; border-radius: 12px; padding: 12px 13px 11px 13px;
-                     box-shadow: 0 3px 10px rgba(20,33,61,.06); min-height: 94px; margin-bottom: 8px; }
-      .metric-card .label { color: #5B6573; font-size: .72rem; text-transform: uppercase; letter-spacing: .05em; font-weight: 700; }
-      .metric-card .value { color: #14213D; font-size: 1.42rem; font-weight: 750; margin-top: 5px; line-height: 1.1; }
-      .metric-card .sub { color: #5B6573; font-size: .75rem; margin-top: 5px; }
-      div[data-testid="stTabs"] button { font-weight: 650; color: #14213D; }
-      div[data-testid="stSidebar"] { background: #EAF1F4; }
-      .small-note { color: #5B6573; font-size: .82rem; }
+      .hero h1 {
+        font-size: 1.85rem;
+        margin: 0 0 6px 0;
+        color: #FFFFFF !important;
+        font-weight: 750;
+      }
+      .hero p {
+        margin: 0;
+        color: #EAF4F8 !important;
+        font-size: .96rem;
+      }
+      .hero .tag {
+        display: inline-block;
+        background: rgba(255,255,255,.14);
+        border: 1px solid rgba(255,255,255,.35);
+        border-radius: 20px;
+        padding: 3px 10px;
+        color: #FFFFFF !important;
+        font-size: .75rem;
+        letter-spacing: .04em;
+        margin-bottom: 10px;
+      }
+      .metric-card {
+        background: #FFFFFF !important;
+        border: 1px solid #DDE7EB;
+        border-radius: 12px;
+        padding: 12px 13px 11px 13px;
+        box-shadow: 0 3px 10px rgba(20,33,61,.06);
+        min-height: 94px;
+        margin-bottom: 8px;
+      }
+      .metric-card .label {
+        color: #526170 !important;
+        font-size: .72rem;
+        text-transform: uppercase;
+        letter-spacing: .05em;
+        font-weight: 700;
+      }
+      .metric-card .value {
+        color: #14213D !important;
+        font-size: 1.42rem;
+        font-weight: 750;
+        margin-top: 5px;
+        line-height: 1.1;
+      }
+      .metric-card .sub {
+        color: #526170 !important;
+        font-size: .75rem;
+        margin-top: 5px;
+      }
+      .small-note { color: #526170 !important; font-size: .82rem; }
+
+      /* Keep Streamlit status blocks and data surfaces readable as well. */
+      .stApp [data-testid="stAlert"] {
+        color: #263648 !important;
+      }
+      .stApp [data-testid="stDataFrame"],
+      .stApp [data-testid="stTable"] {
+        background-color: #FFFFFF !important;
+      }
     </style>
     """,
     unsafe_allow_html=True,
